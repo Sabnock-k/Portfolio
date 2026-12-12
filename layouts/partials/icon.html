@@ -1,0 +1,6 @@
+{{- /* Inline an SVG from assets/icons. Brand icons (Simple Icons) are drawn white. */ -}}
+{{- with resources.Get (printf "icons/%s.svg" .) -}}
+{{- $svg := .Content -}}
+{{- if strings.Contains $svg `role="img"` -}}{{- $svg = replace $svg `<svg ` `<svg fill="#fff" ` 1 -}}{{- end -}}
+{{- $svg | safeHTML -}}
+{{- end -}}

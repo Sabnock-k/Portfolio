@@ -1,110 +1,64 @@
-{{ $r := site.Data.resume -}}
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ $r.name }} — {{ $r.role }}</title>
-  <meta name="description" content="{{ $r.bio }}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
-</head>
-<body>
-<header class="nav">
-  <a class="brand" href="#top">{{ $r.name }}</a>
-  <nav>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="mailto:{{ $r.links.email }}">Contact</a>
-  </nav>
-</header>
+{{- $r := hugo.Data.resume -}}
+{{- $icons := $r.tag_icons -}}
+<!doctype html><html lang=en dir=ltr class=dark><head>
+<meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta name=description content="{{ $r.bio | plainify | strings.TrimSpace }}">
+<meta name=author content="{{ $r.name }}"><meta name=theme-color content="#31929A">
+<meta property="og:title" content="{{ $r.name }} | {{ $r.role }}"><meta property="og:description" content="{{ $r.bio | plainify | strings.TrimSpace }}"><meta property="og:url" content="{{ site.BaseURL }}"><meta property="og:type" content="website"><meta property="og:image" content="{{ "favicon.svg" | absURL }}">
+<meta name=twitter:card content="summary"><meta name=twitter:title content="{{ $r.name }} | {{ $r.role }}"><meta name=twitter:description content="{{ $r.bio | plainify | strings.TrimSpace }}">
+<title>{{ $r.name }} – {{ $r.role }}</title>
+<link rel=stylesheet href={{ "assets/css/style.css" | relURL }} type=text/css media=all><link rel=stylesheet href={{ "assets/css/styletw.css" | relURL }} type=text/css media=all>
+<link rel=icon type=image/svg+xml href={{ "favicon.svg" | relURL }}><link rel=canonical href={{ site.BaseURL }}>
+<script type=application/ld+json>{{ dict "@context" "https://schema.org" "@type" "Person" "name" $r.name "url" site.BaseURL "sameAs" (slice $r.links.github $r.links.linkedin) "jobTitle" $r.role "address" $r.location | jsonify | safeJS }}</script>
+</head><body>
+<header class=site-header><nav class=site-nav><a class=logo href=#top>{{ $r.name }}</a>
+<ul class=main-menu><li><a href=#top>About</a></li><li><a href=#projects>Projects</a></li><li><a href=#achievements>Achievements</a></li><li><a href=#education>Education</a></li><li><a href="mailto:{{ $r.links.email }}">Contact Me</a></li></ul>
+<ul class=main-menu><li><a class=!pr-0 href={{ $r.links.resume | relURL }} target=_blank>Resume</a></li></ul></nav><style>.main-menu .active{font-weight:700}</style></header>
+<main class=content id=top>
+<nav class="side-nav fixed left-2 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-6 z-50"><style>.nav-link{display:flex;align-items:center;position:relative;padding:15px;margin:-15px}.nav-indicator{width:2px;height:30px;background-color:#343438;transition:all .3s cubic-bezier(.4,0,.2,1)}.nav-link:hover .nav-indicator{height:50px;background-color:#31929a}.nav-tooltip{position:absolute;left:32px;top:50%;transform:translateY(-50%);background-color:#18181b;border:1px solid #27272a;padding:4px 8px;border-radius:4px;font-size:12px;color:#a1a1aa;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap}.nav-link:hover .nav-tooltip{opacity:1}</style>
+{{- range slice (slice "what-i-work-with" "Skills") (slice "work-experience" "Experience") (slice "projects" "Projects") (slice "achievements" "Achievements") (slice "education" "Education & certificates") }}
+<a href=#{{ index . 0 }} class="nav-link group"><div class=nav-indicator></div><span class=nav-tooltip>{{ index . 1 }}</span></a>
+{{- end }}</nav>
 
-<main id="top">
-  <section class="intro" id="about">
-    <div class="intro-card">
-      <div class="intro-head">
-      <h1>{{ $r.name }}</h1>
-      <p class="links">
-        <a href="{{ $r.links.resume | relURL }}" target="_blank" rel="noopener" aria-label="Resume" title="Resume"><i class="fa-solid fa-file-lines"></i></a>
-        <a href="{{ $r.links.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="{{ $r.links.github }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="mailto:{{ $r.links.email }}" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
-      </p>
-      </div>
-      <p class="muted">{{ $r.role }} · {{ $r.location }}</p>
-      <p>{{ $r.bio }}</p>
-    </div>
-  </section>
+<div class=card><div class="flex flex-col gap-1"><div class="flex flex-row w-full justify-between gap-2"><h1 class="unset text-4xl" style=margin:0>{{ $r.name }}</h1><div class="flex flex-wrap gap-2 justify-end" style=margin:0>
+<a href={{ $r.links.resume | relURL }} target=_blank aria-label=Resume style=margin:0><div class="card flex items-center text-sm font-bold gap-2" style=padding:10px;line-height:0;margin:0><div class="w-[20px] h-[20px]">{{ partial "icon.html" "ui-resume" }}</div><span class="hidden sm:block">Resume</span></div></a>
+<a href={{ $r.links.linkedin }} target=_blank aria-label="LinkedIn profile" style=margin:0><div class=card style=padding:10px;line-height:0;margin:0><div class="w-[20px] h-[20px]">{{ partial "icon.html" "ui-linkedin" }}</div></div></a>
+<a href={{ $r.links.github }} target=_blank aria-label="GitHub profile" style=margin:0><div class=card style=padding:10px;line-height:0;margin:0><div class="w-[20px] h-[20px]">{{ partial "icon.html" "ui-github" }}</div></div></a>
+<a href="mailto:{{ $r.links.email }}" aria-label=Email style=margin:0><div class=card style=padding:10px;line-height:0;margin:0><div class="w-[20px] h-[20px]">{{ partial "icon.html" "ui-email" }}</div></div></a>
+</div></div><div class="flex justify-start items-center text-gray-400" style=margin:0><div class="h-[20px] w-[20px] custom">{{ partial "icon.html" "ui-pin" }}</div><span class=w-fit style=margin:0>{{ $r.role }} · {{ $r.location }}</span></div></div>
+<div class="mb-0 mt-4">{{ $r.bio | strings.TrimSpace }}</div></div>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="carousel">
-      <div class="track">
-        {{ range $i, $_ := seq 2 }}{{ range $r.skills }}
-        <div class="skill{{ if .dark }} invert{{ end }}"{{ if eq $i 1 }} aria-hidden="true"{{ end }}>
-          {{ with .icon }}<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/{{ . }}.svg" alt="" loading="lazy">{{ else }}<i class="fa-solid fa-database"></i>{{ end }}
-          <span>{{ .name }}</span>
-        </div>
-        {{ end }}{{ end }}
-      </div>
-    </div>
-    <div class="tags">{{ range $r.competencies }}{{ if in $r.highlight . }}<span class="tag tag-hi"><i class="fa-solid fa-wand-magic-sparkles"></i> {{ . }}</span>{{ else }}<span class="tag">{{ . }}</span>{{ end }}{{ end }}</div>
-  </section>
+<div class=mt-16><h1 id=what-i-work-with>What I work with</h1>
+{{- range $i, $row := $r.skills }}
+<div class='group flex overflow-hidden p-2 [--duration:{{ cond (eq $i 0) "30s" "25s" }}] [--gap:1rem] [gap:var(--gap)] flex-row{{ if $i }} mt-2{{ end }} relative'>
+{{- range seq 3 }}<div class="flex shrink-0 justify-around [gap:var(--gap)] animate-marquee flex-row group-hover:[animation-play-state:paused]" style=max-width:none><div class="flex gap-[1rem]" style=max-width:none>{{ range $row }}<div class="h-8 icn">{{ partial "icon.html" .icon }}</div>{{ .name }}{{ end }}</div></div>{{ end -}}
+<div class="pointer-events-none absolute inset-y-0 left-0 w-1/5 bg-gradient-to-r from-background"></div><div class="pointer-events-none absolute inset-y-0 right-0 w-1/5 bg-gradient-to-l from-background"></div></div>
+{{- end }}
+<div class="flex gap-2 mt-4 custom flex-wrap justify-center">{{ range $r.competencies }}<div class="card p-2 flex items-center custom mb-0 text-sm">{{ . }}</div>{{ end }}</div>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    {{ range $r.experience }}
-    <article class="entry">
-      <div class="entry-head"><h3>{{ .title }}</h3><span class="muted">{{ .date }}</span></div>
-      <p class="muted">{{ .role }} · {{ .place }}</p>
-      <ul>{{ range .points }}<li>{{ . | safeHTML }}</li>{{ end }}</ul>
-    </article>
-    {{ end }}
-  </section>
+<h1 id=work-experience>Experience</h1>
+<section class="relative flex flex-col justify-center overflow-hidden"><div class="w-full max-w-6xl mx-auto"><div class="flex flex-col justify-center divide-y divide-slate-200 [&>*]:pb-4"><div class="w-full max-w-3xl mx-auto"><div class="-my-6 flex flex-col items-center">
+{{- range $r.experience }}
+<div class="relative pl-8 py-6 group" style=margin-left:0><div class="font-medium mb-1 sm:mb-0">{{ partial "link.html" (dict "url" .url "text" .company) }}</div><div class="flex flex-col items-start mb-1 group-last:before:hidden before:absolute before:left-2 sm:before:left-0 before:h-full before:px-px before:bg-slate-300 sm:before:ml-[0.5rem] before:self-start before:-translate-x-1/2 before:translate-y-3 after:absolute after:left-2 sm:after:left-0 after:w-2 after:h-2 after:bg-accent after:border-4 after:box-content after:border-slate-50 after:rounded-full sm:after:ml-[0.5rem] after:-translate-x-1/2 after:translate-y-1.5"><div class="text-xl font-bold text-slate-100" style=margin:0>{{ .role }}</div>{{ with .tags }}<div class="flex custom opacity-70 py-1 gap-2">{{ range . }}{{ with index $icons . }}<div class="icn h-6" title="{{ . }}">{{ partial "icon.html" . }}</div>{{ end }}{{ end }}</div>{{ end }}<div class="text-sm text-slate-400" style=margin:0>{{ .date }}</div></div><div class="text-slate-300 timeline-content">{{ .text | strings.TrimSpace | safeHTML }}</div></div>
+{{- end }}
+</div></div></div></div></section>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="cards">
-      {{ range $r.projects }}
-      <article class="card">
-        <div class="card-img"{{ with .image }} style="background-image:url('{{ . | relURL }}')"{{ end }}>{{ if not .image }}<span>{{ .name }}</span>{{ end }}</div>
-        <div class="card-body">
-          <h3>{{ .name }}</h3>
-          <p class="muted small">{{ .role }}</p>
-          <div class="tags">{{ range .tags }}<span class="tag">{{ . }}</span>{{ end }}</div>
-          <p>{{ .summary }}</p>
-          {{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">Learn more →</a>{{ end }}
-        </div>
-      </article>
-      {{ end }}
-    </div>
-  </section>
+<section id=projects><h1>Projects</h1><div class="flex flex-col gap-4">
+{{- range $r.projects }}{{ partial "card.html" (dict "p" . "icons" $icons) }}{{ end }}
+<a href="{{ $r.links.github }}?tab=repositories" target=_blank class="custom w-fit">More...</a></div></section>
 
-  <section id="education">
-    <h2>Education</h2>
-    {{ range $r.education }}
-    <article class="entry">
-      <div class="entry-head"><h3>{{ .school }}</h3><span class="muted">{{ .date }}</span></div>
-      <p class="muted">{{ .degree }}</p>
-      {{ with .note }}<p class="small">{{ . }}</p>{{ end }}
-    </article>
-    {{ end }}
-  </section>
+<section id=achievements><h1 class="mb-12 sm:mb-26 text-center">Achievements</h1><div class="space-y-20 sm:space-y-24">
+{{- range $r.achievements }}
+<div class=relative>{{ partial "icon.html" "ui-quote" }}<blockquote class="relative z-10 custom"><p class="text-2xl sm:text-2xl font-light text-gray-100 !leading-10">{{ .text }}</p></blockquote><div class="mt-8 text-right"><p class="font-medium text-white text-xl mb-0">{{ .by }}</p><p class="text-gray-400 text-base mt-0">{{ .org }}</p></div></div>
+{{- end }}</div>
+<a href={{ $r.links.resume | relURL }} target=_blank class="custom w-fit">More...</a></section>
 
-  <section id="certificates">
-    <h2>Certificates &amp; Awards</h2>
-    <ul>{{ range $r.certificates }}<li>{{ with .url }}<a href="{{ . }}">{{ end }}{{ .name }}{{ if .url }}</a>{{ end }}</li>{{ end }}</ul>
-  </section>
-
-</main>
-
-<footer class="foot muted small">© {{ now.Year }} {{ $r.name }} · Built with Hugo · <a href="{{ $r.links.github }}" target="_blank" rel="noopener">GitHub</a></footer>
-
-<nav class="rail" aria-label="Sections">
-  {{ range slice (slice "about" "About") (slice "skills" "Skills") (slice "experience" "Experience") (slice "projects" "Projects") (slice "education" "Education") (slice "certificates" "Certificates") }}
-  <a href="#{{ index . 0 }}"><span>{{ index . 1 }}</span></a>
-  {{ end }}
-</nav>
-</body>
-</html>
+<section id=education><h1>Education & certificates</h1><div class="mx-auto flex flex-col gap-2">
+{{- range (slice $r.education $r.certificates) }}{{ range . }}
+<article class="flex w-full flex-col items-start justify-between"><div class="flex items-center gap-x-4 text-sm custom mb-0"><time style=color:var(--color-subtext)>{{ .date }}</time></div><div class="group relative custom"><h2 class="mt-1 mb-0 text-xl font-semibold leading-6 text-gray-900 group-hover:text-gray-600 custom"><a href="{{ .url | default ($r.links.resume | relURL) }}" target=_blank rel=noopener><span class="absolute inset-0"></span>{{ .title }}</a></h2><p class="line-clamp-3 text-sm leading-6 custom mt-1" style=color:var(--color-subtext)>{{ .text }}</p></div></article>
+{{- end }}{{ end }}
+<a href={{ $r.links.resume | relURL }} target=_blank class="custom w-fit">More...</a></div></section>
+<style>.hero h1{text-align:center;font-size:60px;line-height:1}.home-posts{list-style:none;padding:0}.home-posts-item{margin-bottom:1rem}.home-posts-item a{font-weight:700}.post-date{color:var(--color-subtext);display:block;font-size:1rem;font-style:italic}.unset{margin:0!important}</style></div></main>
+<footer><p>&copy; {{ now.Year }} {{ $r.name }} | Made in {{ $r.country }}</p><p style=top:-10px;position:relative>Built with <span class=inline-icon>{{ partial "icon.html" "ui-heart" }} <span style=opacity:0;position:absolute>love</span> </span>using <span class=inline-flex>{{ partial "link.html" (dict "url" "https://gohugo.io/" "text" "Hugo") }}.</span>
+Look at some of my projects on <span class=inline-flex>{{ partial "link.html" (dict "url" $r.links.github "text" "GitHub") }}.</span></p><style>footer .inline-icon svg{fill:#fff;height:20px;top:5px;position:relative}</style></footer>
+</body></html>
